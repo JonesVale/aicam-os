@@ -1,0 +1,8 @@
+# 批次清单示例（A-12）：一行一个帧路径，相对路径按本文件所在目录解析
+# 用 --batch 跑：aicam --batch test/data/rules_demo.txt <w.aicw> test/data/batch_demo.txt out.jsonl
+
+t420.jpg
+t444.jpg
+tgray.jpg
+todd.jpg
+other.jpg

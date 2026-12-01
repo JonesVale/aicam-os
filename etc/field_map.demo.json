@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "generic-mes",
+  "comment": "通用 MES 口径：换客户只改这一份；字段名与取值以客户接口文档为准",
+  "fields": {
+    "frame_id": "imageName",
+    "verdict": "result",
+    "rule_id": "itemCode",
+    "clause": "specClause",
+    "cmp": "compareOp",
+    "measured": "measuredValue",
+    "limit": "threshold",
+    "stage": "judgeStage",
+    "kernel": "kernel",
+    "roi": "roiBox",
+    "frame_hash": "imageHash",
+    "tensor_chain": "featureHash",
+    "weight_sha256": "modelHash"
+  },
+  "verdict_map": {
+    "OK": "PASS",
+    "NG": "FAIL",
+    "HOLD": "REVIEW"
+  },
+  "const": {
+    "line": "L1",
+    "station": "AOI-01",
+    "engine": "aicam-os-3.0.0"
+  },
+  "drop": ["schema"],
+  "optional": ["roi"],
+  "required": ["imageName", "result", "itemCode", "measuredValue", "threshold"]
+}

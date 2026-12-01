@@ -1,0 +1,8 @@
+# 源码与构建脚本一律 LF：构建在 Linux 上完成，CRLF 会污染 Makefile 与 shell 脚本
+* text=auto eol=lf
+
+# 二进制交付物不做行尾转换
+*.docx binary
+*.png binary
+*.jpg binary
+*.tar.gz binary

@@ -1,0 +1,20 @@
+# aicam.candidates/1 —— 候选框清单示例（甲-2 前置）
+#
+# 一行一个候选：<图片路径> [roi=x,y,w,h] [id=NAME]
+#   roi 为归一化坐标（0..1），与 --roi、规则第六字段同一套解释
+#   id 只用于区分同一帧的多个候选，进 frame_id（帧名#id）与包名
+#
+# 传给引擎：
+#   aicam --batch rules.txt weights.aicw etc/candidates.demo.txt out.jsonl ./packs
+#
+# 同样一张图可以出现多次：每次是一个候选，各出各的结论。
+# 不带 roi 的行按规则集里该条款的 roi（若有）走；roi=0,0,1,1 等于没给框。
+
+# 全帧：与不带框的那一行结论必须一致（用来验证"加框没改判定"）
+t420.jpg roi=0,0,1,1 id=full
+
+# 中心半帧
+t420.jpg roi=0.25,0.25,0.5,0.5 id=mid
+
+# 只给框、不给 id 也收；此时 frame_id 用帧名，包名按帧名区分
+t444.jpg roi=0,0,0.5,1

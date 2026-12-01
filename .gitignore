@@ -1,0 +1,34 @@
+# 构建产物
+build/obj/
+build/bin/
+*.o
+*.d
+*.a
+*.so
+
+# 离线包产物（make dist）：打出来的 tar.gz 与解包目录不进版本库
+/dist/
+/dist-*/
+
+# 运行期产物：证据包与日志不进版本库
+# 注意用根锚定：`evidence/` 会连 src/evidence/ 一起忽略，源码就不进库了
+/var/
+/evidence/
+*.evp
+*.evidence
+*.log
+# 权重源文件（可由 test/tools 脚本重新生成）与容器成品之外的中间产物
+*.safetensors
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 盲测材料包（生成物，演示数据不入库）
+盲测材料包-演示/
+盲测材料包-演示.zip
+盲测材料包-演示-组织者/

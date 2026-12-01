@@ -1,0 +1,59 @@
+# 视海经 · AICam-OS 源代码许可协议（非商业学术许可）
+
+**著作权人：深圳市中科劲纬智能有限公司**（以下简称"本公司"）
+官方网站：<https://www.ctji.cn>
+
+本协议适用于本仓库内的全部源代码、构建脚本、文档与示例材料（以下统称"本作品"）。任何使用本作品的行为，均视为已阅读并同意本协议。本协议以中文为准，文末英文摘要仅供参考。
+
+## 一、许可范围：仅限学术研究与学习
+
+在遵守本协议全部条件的前提下，本公司免费授予自然人及非商业研究机构一项**非独占、不可转让、不可再许可**的许可，允许其为**学术研究、教学与个人学习**之目的：
+
+1. 阅读、克隆、下载本作品；
+2. 编译、运行本作品；
+3. 修改本作品，并基于修改后的版本开展实验、复现与论文研究；
+4. 在学术论文、课程作业、技术博客中引用本作品，但须注明来源与著作权人。
+
+## 二、许可条件
+
+1. **不得用于商业用途**（商业使用的定义见第三条）。
+2. 保留本仓库中的版权声明、商标声明、`NOTICE.md` 与本协议，不得删除、遮挡或篡改权利标识。
+3. 不得以本公司名义发布、背书或推广基于本作品的衍生成果；对外说明时应写明"基于视海经 · AICam-OS 的学术研究"。
+4. 对基于本作品的修改与衍生作品，仍受本协议约束，不得改为商业许可或开源许可再分发。
+5. 不得将本作品或其衍生版本整体或部分再分发用于商业目的，包括但不限于打包进商业产品、镜像站、付费课程、商业咨询交付物。
+
+## 三、商业使用必须付费
+
+**任何商业使用均须事先取得本公司的书面付费授权。** 商业使用包括但不限于：
+
+- 在公司、工厂、产线、门店等经营场景中部署或运行本作品；
+- 将本作品或衍生版本集成进对外销售、出租、订阅的软件、硬件、设备或服务；
+- 使用本作品为客户提供检测、复核、咨询、运维、培训等收费服务；
+- 以本作品为基础开发商业产品或 SaaS 服务，无论是否修改；
+- 企业内部用于生产、质检、验收等经营活动（含试点与试用）。
+
+商业授权方式、费用与技术支持范围以双方签署的书面协议为准。请联系 <https://www.ctji.cn> 获取报价与授权文本；未取得书面授权前，不得开始任何商业使用。
+
+## 四、商标
+
+"视海经"、本仓库 LOGO、"AICam-OS"、"AICam" 等名称与标识，无论是否注册，均归本公司所有。本协议不授予任何商标使用权；未经书面许可，不得将上述标识用于商品、服务、域名、账号或宣传。
+
+## 五、侵权与终止
+
+1. 违反本协议任何条款，本许可自违反之日起自动终止，使用者须立即停止使用并销毁全部副本。
+2. 对未经授权商业使用、仿冒商标、去除权利标识、抄�袭代码等行为，本公司将依法追究法律责任，包括停止侵权、消除影响、赔偿损失。
+3. 发现侵权线索，请通过 <https://www.ctji.cn> 联系我们。
+
+## 六、免责
+
+本作品按"现状"提供，不附带任何明示或默示担保（包括适销性、特定用途适用性与不侵权担保）。因使用本作品产生的直接或间接损失，本公司不承担责任。
+
+---
+
+## English Summary (for reference only)
+
+Copyright © 2026 Shenzhen Zhongke Jingwei Intelligent Co., Ltd. All rights reserved.
+
+This source code is licensed **for academic research, teaching and personal study only**. Any commercial use — including deployment in business operations, integration into products or paid services, or use in commercial consulting — **requires a prior paid written license** from the copyright holder. Redistribution for commercial purposes, removing copyright/trademark notices, or relicensing this work is prohibited. The Chinese text above governs.
+
+Contact: <https://www.ctji.cn>

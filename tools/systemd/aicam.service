@@ -1,0 +1,54 @@
+# tools/systemd/aicam.service —— D-03 自启：交给 systemd 管，而不是写个 nohup
+#
+# 为什么不用 nohup/&：现场掉电、OOM、误杀之后没人把它拉起来；
+# systemd 负责拉起（Restart=always）、按信号停（SIGTERM 在周期边界生效）、
+# 以及把日志交给 journald（脚本自身另写一份 serve.log 供取证）。
+#
+# 安装（示例）：
+#   sudo cp aicam-os-3.0.0-linux-x86_64 /opt/aicam
+#   sudo cp tools/systemd/aicam.service /etc/systemd/system/
+#   sudo cp tools/systemd/aicam.env.example /etc/aicam.env    # 按现场改
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now aicam
+#
+# 注意两个现场常见坑：
+#   1. --inbox 必须是“只往里放新帧”的目录；如果产线软件会原地覆盖同名文件，
+#      本服务按文件名去重，覆盖写会被当成已处理——这是设计选择，不是遗漏。
+#   2. 停机给足 TimeoutStopSec：正在跑的一批要跑完，输出不留半行。
+
+[Unit]
+Description=AICam-OS visual judge service
+After=network-online.target local-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aicam
+Group=aicam
+WorkingDirectory=/opt/aicam
+EnvironmentFile=/etc/aicam.env
+ExecStart=/opt/aicam/tools/aicam-serve.sh \
+    --rules ${AICAM_RULES} \
+    --weights ${AICAM_WEIGHTS} \
+    --inbox ${AICAM_INBOX} \
+    --work ${AICAM_WORK} \
+    --interval ${AICAM_INTERVAL} \
+    --pack-keep ${AICAM_PACK_KEEP} \
+    --push ${AICAM_PUSH} \
+    --spool ${AICAM_SPOOL}
+KillSignal=SIGTERM
+TimeoutStopSec=45
+Restart=always
+RestartSec=5
+LimitNOFILE=4096
+
+# 判定进程自己管内存（启动时一次性划走竞技场）；这里只兜底，防止异常路径把整机拖死
+MemoryMax=70%
+CPUQuota=200%
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aicam
+
+[Install]
+WantedBy=multi-user.target
